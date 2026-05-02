@@ -1,0 +1,27 @@
+<!-- DESCRIPTION:
+Detects first page view in a session using sessionStorage.
+Used in GTM to fire tags only on the first hit.
+-->
+
+<!-- SET FLAG (Custom HTML Tag - fire on Initialization) -->
+<script>
+(function() {
+  if (!window.sessionStorage) return;
+
+  if (!sessionStorage.getItem('firstHit')) {
+    sessionStorage.setItem('firstHit', 'true');   // first page view
+  } else {
+    sessionStorage.setItem('firstHit', 'false');  // subsequent views
+  }
+})();
+</script>
+
+<!-- READ FLAG (Custom JavaScript Variable in GTM) -->
+<script>
+function() {
+  return sessionStorage.getItem('firstHit');
+}
+</script>
+
+<!-- USE IN TRIGGER -->
+<!-- Fire when: JS - First Hit Flag equals "true" -->
